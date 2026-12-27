@@ -13,7 +13,7 @@
 
   // Supabase kapcsolat. Az id-t a `wrangler hyperdrive create` adja (lásd README).
   // Fontos: a Hyperdrive-ot --caching-disabled kapcsolóval kell létrehozni.
-  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "REPLACE_WITH_HYPERDRIVE_ID" }],
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "107c4d1619c1485f89ea32d9a993c551" }],
 
   // Olvasási terv fájlok tárolása + CPU-igényes műveletek (jelszó ellenőrzés, PDF).
   "durable_objects": { "bindings": [{ "name": "BACKEND", "class_name": "Backend" }] },
