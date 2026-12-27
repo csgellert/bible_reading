@@ -50,7 +50,7 @@ npx wrangler login
 
    ```powershell
    $env:ADMIN_PASSWORD = "..."
-   npm run import-plan -- https://biblia.<fiók>.workers.dev data/terv.json
+   node scripts/import-plan.mjs https://bible-reading.<fiók>.workers.dev data/terv.json
    ```
 
    Ha egy tervhez tartozó fájl hiányzik, az alkalmazás a `reading_plan.json`-t mutatja helyette.

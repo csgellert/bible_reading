@@ -1,6 +1,6 @@
 // Olvasási terv JSON fájl(ok) feltöltése a futó alkalmazásba.
 // Használat (PowerShell):
-//   $env:ADMIN_PASSWORD = "..."; npm run import-plan -- https://biblia.<fiók>.workers.dev data/terv.json
+//   $env:ADMIN_PASSWORD = "..."; npm run import-plan -- https://bible-reading.<fiók>.workers.dev data/terv.json
 import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 
