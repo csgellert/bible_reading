@@ -1,0 +1,5 @@
+# Másold .dev.vars néven a helyi fejlesztéshez (npm run dev).
+# Élesben: npx wrangler secret put <NÉV>
+SECRET_KEY=
+ADMIN_PASSWORD=
+BIBLE_API_KEY=

@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "biblia",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // A Nunjucks sablonokat előre le kell fordítani, mert a Workers nem engedi az eval-t.
+  "build": { "command": "node scripts/build-templates.mjs", "watch_dir": "templates" },
+
+  // Statikus fájlok: public/static/... -> /static/...
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+
+  // Supabase kapcsolat. Az id-t a `wrangler hyperdrive create` adja (lásd README).
+  // Fontos: a Hyperdrive-ot --caching-disabled kapcsolóval kell létrehozni.
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "REPLACE_WITH_HYPERDRIVE_ID" }],
+
+  // Olvasási terv fájlok tárolása + CPU-igényes műveletek (jelszó ellenőrzés, PDF).
+  "durable_objects": { "bindings": [{ "name": "BACKEND", "class_name": "Backend" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Backend"] }],
+
+  // Nem titkos beállítások. A titkokat `wrangler secret put` paranccsal kell megadni.
+  "vars": {
+    "BIBLE_TRANSLATION": "SZIT",
+    "BIBLE_API_URL": "https://szentiras.eu/api"
+  },
+
+  "observability": { "enabled": true }
+}

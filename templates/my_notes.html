@@ -14,15 +14,15 @@
 <div class="row mb-4">
     <div class="col-md-8">
         <div class="btn-group" role="group">
-            <a href="{{ url_for('bible.my_notes', view='all') }}" 
+            <a href="/my-notes?view=all" 
                class="btn {% if view_type == 'all' %}btn-primary{% else %}btn-outline-primary{% endif %}">
                 <i class="bi bi-collection"></i> Összes ({{ total_comments + total_highlights }})
             </a>
-            <a href="{{ url_for('bible.my_notes', view='comments') }}" 
+            <a href="/my-notes?view=comments" 
                class="btn {% if view_type == 'comments' %}btn-primary{% else %}btn-outline-primary{% endif %}">
                 <i class="bi bi-chat-left-text"></i> Jegyzetek ({{ total_comments }})
             </a>
-            <a href="{{ url_for('bible.my_notes', view='highlights') }}" 
+            <a href="/my-notes?view=highlights" 
                class="btn {% if view_type == 'highlights' %}btn-primary{% else %}btn-outline-primary{% endif %}">
                 <i class="bi bi-highlighter"></i> Kiemelések ({{ total_highlights }})
             </a>
@@ -30,7 +30,7 @@
     </div>
     {% if total_highlights > 0 %}
     <div class="col-auto ms-md-auto mt-2 mt-md-0">
-        <a href="{{ url_for('bible.export_highlights_pdf') }}" class="btn btn-outline-secondary btn-sm">
+        <a href="/export/highlights.pdf" class="btn btn-outline-secondary btn-sm">
             <i class="bi bi-file-earmark-pdf"></i> Kiemelések exportálása (PDF)
         </a>
     </div>
@@ -40,7 +40,7 @@
 <!-- Jegyzetek listája -->
 <div class="row">
     <div class="col-lg-10">
-        {% if notes %}
+        {% if notes|length %}
             {% for note in notes %}
             <div class="card mb-3 note-card">
                 <div class="card-body">
@@ -60,7 +60,7 @@
                                     <i class="bi bi-lock-fill"></i> Privát
                                 </span>
                             {% endif %}
-                            <a href="{{ url_for('bible.daily', date_str=note.date) }}" class="text-decoration-none">
+                            <a href="/daily/{{ note.date }}" class="text-decoration-none">
                                 <i class="bi bi-calendar-event"></i> {{ note.date }}
                             </a>
                         </div>

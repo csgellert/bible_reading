@@ -1,86 +1,38 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
+# Node / Cloudflare
+node_modules/
+.wrangler/
+src/templates.generated.js
 
-# test and utility files
+# Titkok
+.env
+.env.*
+.dev.vars
+!.dev.vars.example
+
+# Olvasási tervek: az alkalmazás tárolja őket (lásd README), csak az alapok vannak a repóban
+data/*
+!data/reading_plan.json
+!data/reading_plan_numbered.json
+
+# A korábbi Python verzió helyi fájljai (flask-cloudrun branch)
+.venv/
+__pycache__/
+/models/
+/routes/
+/services/
 migrate_db.py
 convert_podcast_plan.py
-READING_PLAN_FORMAT.md
 migrations/
 DEPLOY.md
 create_indexes_supabase.sql
 migrate_dates.py
 migrate_dates_supabase.sql
 *.pdf
-# Virtual Environment
-.venv/
-venv/
-ENV/
-env/
 
-# IDE
+# IDE, OS
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
-
-# Reading plan JSON files (provided via GCS volume mount on Cloud Run)
-data/*.json
-
-# Database
-*.db
-*.sqlite3
-data/bible.db
-
-# Environment variables
-.env
-.env.local
-.env.*.local
-
-# Logs
-*.log
-logs/
-
-# OS
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# Flask
-instance/
-.webassets-cache
-
-# Coverage
-htmlcov/
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-.hypothesis/
-.pytest_cache/
-# Environment variables
-.env
-.env.local
-.env.*.local
+*.log

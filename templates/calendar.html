@@ -13,7 +13,7 @@
             <div class="card-body py-2 px-3">
                 <strong>{{ total_read }}</strong> / 365 nap elolvasva
                 <div class="progress mt-1" style="height: 8px;">
-                    <div class="progress-bar bg-success" id="totalProgressBar" data-percent="{{ (total_read / 365 * 100)|round(1) }}"></div>
+                    <div class="progress-bar bg-success" id="totalProgressBar" data-percent="{{ (total_read / 365 * 100) | round1 }}"></div>
                 </div>
             </div>
         </div>
@@ -44,7 +44,7 @@
             <div class="card-body p-2">
                 <div class="calendar-grid">
                     {% for day in month.days %}
-                    <a href="{{ url_for('bible.daily', date_str=day.date_str) }}" 
+                    <a href="/daily/{{ day.date_str }}" 
                        class="calendar-day 
                               {{ 'has-reading' if day.has_reading else 'no-reading' }}
                               {{ 'is-read' if day.is_read else '' }}

@@ -10,13 +10,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
 </head>
 <body>
     {% if session.authenticated %}
     <nav class="navbar navbar-expand-lg navbar-dark navbar-bamboo">
         <div class="container">
-            <a class="navbar-brand" href="{{ url_for('bible.index') }}">
+            <a class="navbar-brand" href="/">
                 <i class="bi bi-book"></i> {{ session.plan_name or 'Bibliaolvasási Terv' }}
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -25,22 +25,22 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('bible.index') }}">
+                        <a class="nav-link" href="/">
                             <i class="bi bi-house"></i> Főoldal
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('bible.daily') }}">
+                        <a class="nav-link" href="/daily">
                             <i class="bi bi-calendar-day"></i> Mai nap
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('bible.calendar') }}">
+                        <a class="nav-link" href="/calendar">
                             <i class="bi bi-calendar3"></i> Naptár
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('bible.my_notes') }}">
+                        <a class="nav-link" href="/my-notes">
                             <i class="bi bi-journal-text"></i> Jegyzeteim
                         </a>
                     </li>
@@ -48,7 +48,7 @@
                 <div class="navbar-text text-white me-3">
                     <i class="bi bi-person-circle"></i> {{ session.username }}
                 </div>
-                <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-light btn-sm">
+                <a href="/logout" class="btn btn-outline-light btn-sm">
                     <i class="bi bi-box-arrow-right"></i> Kilépés
                 </a>
             </div>
@@ -57,16 +57,12 @@
     {% endif %}
 
     <main class="container my-4">
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
-                        {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
 
         {% block content %}{% endblock %}
     </main>
@@ -75,20 +71,20 @@
         <div class="container text-center">
             <small>Bibliaolvasási Terv 2025 · Készült szeretettel 🌿</small>
             <br>
-            <small><a href="{{ url_for('bible.privacy') }}" class="text-muted text-decoration-none">Adatvédelem & Sütik</a></small>
+            <small><a href="/adatvedelem" class="text-muted text-decoration-none">Adatvédelem & Sütik</a></small>
         </div>
     </footer>
 
     <!-- Cookie consent banner -->
     <div id="cookieConsent" class="cookie-consent" style="display: none;">
         <div class="cookie-consent-content">
-            <span>🍪 Ez az oldal munkamenet sütiket használ a működéshez. <a href="{{ url_for('bible.privacy') }}#8-sütik-cookie-k">Részletek</a></span>
+            <span>🍪 Ez az oldal munkamenet sütiket használ a működéshez. <a href="/adatvedelem#8-sütik-cookie-k">Részletek</a></span>
             <button id="acceptCookies" class="btn btn-sm btn-success ms-2">Rendben</button>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="/static/js/app.js"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

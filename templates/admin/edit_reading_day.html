@@ -7,9 +7,9 @@
     <div class="col">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{ url_for('admin.plans') }}">Admin</a></li>
-                <li class="breadcrumb-item"><a href="{{ url_for('admin.edit_plan', plan_id=plan.id) }}">{{ plan.name }}</a></li>
-                <li class="breadcrumb-item"><a href="{{ url_for('admin.edit_readings', plan_id=plan.id) }}">Olvasmányok</a></li>
+                <li class="breadcrumb-item"><a href="/admin/plans">Admin</a></li>
+                <li class="breadcrumb-item"><a href="/admin/plans/{{ plan.id }}/edit">{{ plan.name }}</a></li>
+                <li class="breadcrumb-item"><a href="/admin/plans/{{ plan.id }}/readings">Olvasmányok</a></li>
                 <li class="breadcrumb-item active">{{ day }}. nap</li>
             </ol>
         </nav>
@@ -71,7 +71,7 @@
                         <button type="submit" class="btn btn-primary">
                             <i class="bi bi-check-lg"></i> Mentés
                         </button>
-                        <a href="{{ url_for('admin.edit_readings', plan_id=plan.id) }}" class="btn btn-outline-secondary">
+                        <a href="/admin/plans/{{ plan.id }}/readings" class="btn btn-outline-secondary">
                             <i class="bi bi-arrow-left"></i> Vissza
                         </a>
                     </div>

@@ -10,7 +10,7 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
                 {% if prev_date %}
-                <a href="{{ url_for('bible.daily', date_str=prev_date) }}" class="btn btn-outline-secondary">
+                <a href="/daily/{{ prev_date }}" class="btn btn-outline-secondary">
                     <i class="bi bi-chevron-left"></i> Előző
                 </a>
                 {% endif %}
@@ -35,7 +35,7 @@
             
             <div>
                 {% if next_date %}
-                <a href="{{ url_for('bible.daily', date_str=next_date) }}" class="btn btn-outline-secondary">
+                <a href="/daily/{{ next_date }}" class="btn btn-outline-secondary">
                     Következő <i class="bi bi-chevron-right"></i>
                 </a>
                 {% endif %}
@@ -47,7 +47,7 @@
             <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <h5 class="mb-0">
                     <i class="bi bi-book"></i> Mai olvasmányok
-                    {% if readings %}
+                    {% if readings|length %}
                     <span class="badge bg-light text-primary ms-2">{{ readings|length }} szakasz</span>
                     {% endif %}
                 </h5>
@@ -64,7 +64,7 @@
                 </div>
             </div>
             <div class="card-body">
-                {% if readings and readings|length > 0 %}
+                {% if readings|length %}
                     {% for section in readings %}
                     <div class="reading-section {{ 'mb-4' if not loop.last else 'mb-3' }}">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -103,10 +103,10 @@
                 
                 <!-- Olvasók száma -->
                 <div class="readers-info">
-                    {% if readers_count > 0 %}
+                    {% if readers|length > 0 %}
                     <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#readersList" aria-expanded="false">
                         <i class="bi bi-people-fill"></i>
-                        <span class="readers-count">{{ readers_count }}</span> {{ 'személy' if readers_count == 1 else 'személy' }} olvasta el
+                        <span class="readers-count">{{ readers|length }}</span> {{ 'személy' if readers|length == 1 else 'személy' }} olvasta el
                     </button>
                     {% else %}
                     <span class="text-muted small">
@@ -117,7 +117,7 @@
             </div>
             
             <!-- Olvasók listája -->
-            {% if readers_count > 0 %}
+            {% if readers|length > 0 %}
             <div class="collapse" id="readersList">
                 <div class="card-footer bg-light border-top-0">
                     <small class="text-muted d-block mb-2"><i class="bi bi-check2-all"></i> Elolvasták:</small>
@@ -389,24 +389,12 @@
             <div class="card-body">
                 <form id="jumpToDateForm">
                     <div class="mb-2">
-                        {% if date_str and date_str|length >= 10 and date_str[:4].isdigit() %}
-                            {% set current_year = date_str[:4]|int %}
-                        {% else %}
-                            {% set current_year = 2025 %}
-                        {% endif %}
                         <select class="form-select form-select-sm" id="jumpYear">
-                            {% for y in range(current_year - 2, current_year + 3) %}
+                            {% for y in years %}
                             <option value="{{ y }}" {{ 'selected' if y == current_year else '' }}>{{ y }}</option>
                             {% endfor %}
                         </select>
                     </div>
-                    {% if date_str and date_str|length >= 10 %}
-                        {% set current_month = date_str[5:7] %}
-                        {% set current_day = date_str[8:10] %}
-                    {% else %}
-                        {% set current_month = '01' %}
-                        {% set current_day = '01' %}
-                    {% endif %}
                     <div class="input-group">
                         <select class="form-select" id="jumpMonth">
                             <option value="01" {{ 'selected' if current_month == '01' else '' }}>Január</option>
@@ -423,8 +411,8 @@
                             <option value="12" {{ 'selected' if current_month == '12' else '' }}>December</option>
                         </select>
                         <select class="form-select" id="jumpDay">
-                            {% for d in range(1, 32) %}
-                            <option value="{{ '%02d' % d }}" {{ 'selected' if '%02d' % d == current_day else '' }}>{{ d }}</option>
+                            {% for d in days %}
+                            <option value="{{ d }}" {{ 'selected' if d == current_day else '' }}>{{ d | int }}</option>
                             {% endfor %}
                         </select>
                         <button type="submit" class="btn btn-primary">
@@ -433,7 +421,7 @@
                     </div>
                 </form>
                 <div class="mt-2">
-                    <a href="{{ url_for('bible.daily') }}" class="btn btn-sm btn-outline-primary w-100">
+                    <a href="/daily" class="btn btn-sm btn-outline-primary w-100">
                         <i class="bi bi-calendar-day"></i> Mai nap
                     </a>
                 </div>
@@ -446,7 +434,7 @@
                 <h6 class="mb-0"><i class="bi bi-bar-chart"></i> Naptár</h6>
             </div>
             <div class="card-body text-center">
-                <a href="{{ url_for('bible.calendar') }}" class="btn btn-outline-primary">
+                <a href="/calendar" class="btn btn-outline-primary">
                     <i class="bi bi-calendar3"></i> Éves áttekintés
                 </a>
             </div>
