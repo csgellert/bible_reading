@@ -92,6 +92,10 @@ export class Database {
   }
   deletePlan(id) {
     return this.#transaction(async () => {
+      // A users sorokra hivatkozó reakciókat és válaszokat előbb törölni kell
+      for (const table of ['reactions', 'comment_replies']) {
+        await this.#query(`DELETE FROM ${table} WHERE user_id IN (SELECT id FROM users WHERE plan_id = $1)`, [id]);
+      }
       for (const table of ['reading_log', 'highlights', 'comments', 'users']) {
         await this.#query(`DELETE FROM ${table} WHERE plan_id = $1`, [id]);
       }
@@ -120,6 +124,9 @@ export class Database {
   async deleteUser(userId, planId) {
     if (!(await this.#row('SELECT id FROM users WHERE id = $1 AND plan_id = $2', [userId, planId]))) return false;
     await this.#transaction(async () => {
+      for (const table of ['reactions', 'comment_replies']) {
+        await this.#query(`DELETE FROM ${table} WHERE user_id = $1`, [userId]);
+      }
       for (const table of ['reading_log', 'highlights', 'comments']) {
         await this.#query(`DELETE FROM ${table} WHERE user_id = $1 AND plan_id = $2`, [userId, planId]);
       }

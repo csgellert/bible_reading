@@ -442,16 +442,6 @@
     </div>
 </div>
 
-<script>
-    // Aktuális dátum beállítása a jump formban
-    const currentDate = "{{ date_str }}";
-    if (currentDate) {
-        const [month, day] = currentDate.split('-');
-        document.getElementById('jumpMonth').value = month;
-        document.getElementById('jumpDay').value = day;
-    }
-</script>
-
 <!-- Lebegő kiemelés panel - fix pozícióban a képernyő alján -->
 <div id="selectionHighlight" class="selection-highlight-floating d-none">
     <div class="container">
